@@ -228,10 +228,32 @@ const wallpapers = [
     "url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1500&q=80')"
 ];
 let wallpaperIndex = 0;
+let switching = false;
+const bgLayers = document.querySelectorAll('.bg');
 
 bgBtn.addEventListener('click', () => {
-    wallpaperIndex = (wallpaperIndex + 1) % wallpapers.length;
-    document.body.style.backgroundImage = wallpapers[wallpaperIndex];
+    if (switching) return;
+    switching = true;
+    const nextIndex = (wallpaperIndex + 1) % wallpapers.length;
+    const url = wallpapers[nextIndex].match(/url\('(.+)'\)/)[1];
+
+    // Load the image first so it fades in whole instead of popping in
+    const img = new Image();
+    img.onload = img.onerror = () => {
+        const current = document.querySelector('.bg.active');
+        const next = [...bgLayers].find(l => l !== current);
+        next.style.backgroundImage = wallpapers[nextIndex];
+        next.classList.add('active');
+        current.classList.remove('active');
+        wallpaperIndex = nextIndex;
+        setTimeout(() => (switching = false), 1200);
+    };
+    img.src = url;
+});
+
+// Warm the cache for the other wallpapers once the page has settled
+window.addEventListener('load', () => {
+    wallpapers.slice(1).forEach(w => { new Image().src = w.match(/url\('(.+)'\)/)[1]; });
 });
 
 // ---------- Spotify ----------
