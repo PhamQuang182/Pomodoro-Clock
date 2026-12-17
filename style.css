@@ -76,7 +76,31 @@ button {
     position: relative;
     width: 300px;
     height: 300px;
+    padding: 0;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s var(--ease);
 }
+.dial:hover .ring-track { stroke: rgba(255, 255, 255, 0.3); }
+.dial:hover .dial-hint { color: var(--fg); }
+.dial:active { transform: scale(.98); }
+.dial:focus-visible { outline: 2px solid var(--fg-dim); outline-offset: 6px; }
+
+.ring-track { transition: stroke .2s; }
+
+.dial-hint {
+    height: 14px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    transition: color .2s, opacity .3s;
+}
+/* While running, the label only appears on hover */
+body.running .dial-hint { opacity: 0; }
+body.running .dial:hover .dial-hint,
+body.running .dial:focus-visible .dial-hint { opacity: 1; }
 
 .ring {
     width: 100%;
@@ -124,8 +148,9 @@ body.paused #timer { animation: breathe 2s ease-in-out infinite; }
 
 .sessions {
     display: flex;
+    align-items: center;
     gap: 6px;
-    height: 6px;
+    height: 14px;
 }
 .sessions span {
     width: 6px;
@@ -142,21 +167,6 @@ body.paused #timer { animation: breathe 2s ease-in-out infinite; }
     align-items: center;
     gap: 20px;
 }
-
-.primary {
-    min-width: 132px;
-    padding: 12px 28px;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #111;
-    background: var(--fg);
-    border-radius: 999px;
-    transition: transform .15s var(--ease), background .3s;
-}
-.primary:hover { background: #f0f0f0; }
-.primary:active { transform: scale(.96); }
 
 .icon-btn {
     display: grid;

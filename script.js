@@ -19,7 +19,7 @@ const SESSIONS_PER_LONG_BREAK = 4;
 
 const timerDiv   = document.getElementById('timer');
 const startBtn   = document.getElementById('start_btn');
-const pauseBtn   = document.getElementById('pause_btn');
+const dialHint   = document.getElementById('dial_hint');
 const resetBtn   = document.getElementById('reset_btn');
 const randomBtn  = document.getElementById('random_btn');
 const ring       = document.getElementById('ring_progress');
@@ -60,7 +60,9 @@ function renderSessions() {
 function setRunningState(running) {
     document.body.classList.toggle('running', running);
     document.body.classList.toggle('paused', !running && time < total && time > 0);
-    startBtn.textContent = running ? 'Pause' : (time < total && time > 0 ? 'Resume' : 'Start');
+    const label = running ? 'Pause' : (time < total && time > 0 ? 'Resume' : 'Start');
+    dialHint.textContent = label;
+    startBtn.setAttribute('aria-label', `${label} timer`);
 }
 
 function tick() {
@@ -152,7 +154,6 @@ function chime() {
 }
 
 startBtn.addEventListener('click', () => (timerInterval ? pauseTimer() : startTimer()));
-pauseBtn.addEventListener('click', pauseTimer);
 resetBtn.addEventListener('click', resetTimer);
 randomBtn.addEventListener('click', randomTimer);
 modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
