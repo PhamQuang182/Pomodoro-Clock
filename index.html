@@ -1,36 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css?family=Orbitron:wght@700&display=swap" rel="stylesheet">
     <meta charset="UTF-8" />
-    <title>Timer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Focus · 25:00</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <button id="bg_btn" class="bg-btn">Change Wallpaper</button>
-    <div class="container">
-        <div id="timer">25:00</div>
-        <div class="button-group">
-            <button id="start_btn">Start</button>
-            <button id="pause_btn">Pause</button>
+    <button id="bg_btn" class="icon-btn corner" title="Change wallpaper" aria-label="Change wallpaper">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg>
+    </button>
+
+    <div class="preset-picker corner-right">
+        <button id="preset_btn" class="preset-btn" aria-haspopup="true" aria-expanded="false" title="Session lengths">
+            <span id="preset_label">25 / 5</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul id="preset_menu" class="preset-menu" role="menu" hidden></ul>
+    </div>
+
+    <main class="container">
+        <nav class="modes" role="tablist">
+            <button class="mode active" data-mode="focus">Focus</button>
+            <button class="mode" data-mode="short">Short break</button>
+            <button class="mode" data-mode="long">Long break</button>
+        </nav>
+
+        <div class="dial">
+            <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="ring-track" cx="100" cy="100" r="94" />
+                <circle class="ring-progress" id="ring_progress" cx="100" cy="100" r="94" />
+            </svg>
+            <div class="dial-inner">
+                <div id="timer">25:00</div>
+                <div id="sessions" class="sessions" title="Focus sessions completed"></div>
+            </div>
         </div>
-        <div class="button-group">
-            <button id="reset_btn">Reset</button>
-            <button id="random_btn">Randomizer</button>
+
+        <div class="controls">
+            <button id="reset_btn" class="icon-btn" title="Reset (R)" aria-label="Reset">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button id="start_btn" class="primary" title="Start / pause (Space)">Start</button>
+            <button id="pause_btn" hidden>Pause</button>
+            <button id="random_btn" class="icon-btn" title="Random length (10–60 min)" aria-label="Random length">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+            </button>
         </div>
-    <div class="spotify-player" style="margin-top: 20px;">
-    <div class="spotify-input-group" style="margin-top: 10px;">
-        <input type="text" id="spotify_url" placeholder="Search for a song or artist">
-        <button id="load_spotify">Load</button>
-    </div>
-    <ul id="spotify_results"></ul>
-    <iframe id="spotify_iframe"
-        src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator"
-        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
-    </div>
-    </div>
+
+        <section class="spotify-player">
+            <div class="spotify-input-group">
+                <input type="text" id="spotify_url" placeholder="Search music…" autocomplete="off">
+                <button id="load_spotify" class="icon-btn" title="Search" aria-label="Search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </button>
+            </div>
+            <ul id="spotify_results"></ul>
+            <iframe id="spotify_iframe"
+                src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+                loading="lazy">
+            </iframe>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
