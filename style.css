@@ -1,12 +1,25 @@
+:root {
+    --accent: #d95550;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
+    padding: 80px 16px 32px;
     display: flex;
     justify-content: center;
     align-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+    background-color: #222;
     background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
     background-size: cover;
     background-position: center;
+    background-attachment: fixed;
 }
 
 .container {
@@ -15,6 +28,50 @@ body {
     align-items: center;
 }
 
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border-top: 4px solid var(--accent);
+    transition: border-color 0.4s ease;
+}
+
+/* ---- Mode tabs ---- */
+.mode-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.mode-tab {
+    padding: 6px 14px;
+    font-size: 15px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.75;
+}
+
+.mode-tab:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.mode-tab.active {
+    opacity: 1;
+    font-weight: 700;
+    background: var(--accent);
+}
+
+/* ---- Timer ---- */
 #timer {
     font-size: 100px;
     margin-bottom: 10px;
@@ -22,8 +79,32 @@ body {
     justify-content: center;
     align-items: center;
     font-family: 'Orbitron', monospace;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
+.progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.25s linear, background-color 0.4s ease;
+}
+
+.status {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+/* ---- Buttons ---- */
 .button-group {
     display: flex;
     flex-direction: row;
@@ -32,48 +113,76 @@ body {
     margin-bottom: 10px;
 }
 
-
-#start_btn, #stop_btn, #reset_btn, #random_btn {
+#start_btn, #stop_btn, #reset_btn, #random_btn, #skip_btn {
     padding: 10px 20px;
     font-size: 20px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    transition: filter 0.2s ease, opacity 0.2s ease;
 }
 
-#start_btn:hover, #stop_btn:hover, #reset_btn:hover, #random_btn:hover{
+#start_btn:hover, #stop_btn:hover, #reset_btn:hover, #random_btn:hover, #skip_btn:hover {
     opacity: 0.8;
     filter: brightness(0.9);
 }
 
-#start_btn{
-    background-color: #52c056; 
+button:disabled,
+button:disabled:hover {
+    opacity: 0.45 !important;
+    filter: none !important;
+    cursor: not-allowed !important;
+}
+
+#start_btn {
+    background-color: #52c056;
     color: white;
     width: 200px;
-    transition: filter 0.2s ease;
 }
 
-#stop_btn{
-    background-color: rgb(221, 57, 57); 
+#stop_btn {
+    background-color: rgb(221, 57, 57);
     color: white;
     width: 200px;
-    transition: filter 0.2s ease;
 }
 
-#reset_btn {
-    width: 150px;
-    transition: filter 0.2s ease;
+#reset_btn, #skip_btn, #random_btn {
+    width: 145px;
 }
 
-#random_btn {
-    width: 150px;
-    transition: filter 0.2s ease;
+.stats {
+    margin-top: 6px;
+    font-size: 16px;
 }
 
-.bg-btn {
+.link-btn {
+    background: none;
+    border: none;
+    color: #ddd;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 6px;
+}
+
+.hint {
+    margin-top: 8px;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+kbd {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* ---- Top-left/right buttons ---- */
+.bg-btn, .settings-btn {
     position: absolute;
     top: 20px;
-    left: 20px;
     z-index: 10;
     padding: 10px 18px;
     font-size: 16px;
@@ -84,12 +193,85 @@ body {
     cursor: pointer;
     opacity: 0.85;
 }
-.bg-btn:hover {
+
+.bg-btn { left: 20px; }
+.settings-btn { right: 20px; }
+
+.bg-btn:hover, .settings-btn:hover {
     opacity: 1;
 }
 
-/* Add to your style.css */
+/* ---- Settings modal ---- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.55);
+}
 
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: min(360px, 92vw);
+    padding: 22px 24px;
+    border-radius: 12px;
+    background: #fff;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-content h2 {
+    margin: 0 0 4px;
+}
+
+.modal-content label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.modal-content label.checkbox {
+    justify-content: flex-start;
+}
+
+.modal-content input[type="number"] {
+    width: 80px;
+    padding: 6px 8px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.modal-actions button {
+    padding: 8px 16px;
+    font-size: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#settings_save {
+    background: #52c056;
+    color: #fff;
+}
+
+/* ---- Spotify ---- */
 .spotify-player {
     display: flex;
     flex-direction: column;
@@ -145,8 +327,18 @@ body {
     display: block;
 }
 
-#spotify_iframe:focus, 
+#spotify_iframe:focus,
 #spotify_iframe:hover {
-    box-shadow: 0 10px 32px rgba(130, 151, 35, 0.28), 0 2px 8px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 32px rgba(130, 151, 35, 0.28), 0 2px 8px rgba(0, 0, 0, 0.15);
     outline: none;
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 560px) {
+    #timer { font-size: 64px; }
+    .panel { padding: 18px 14px; }
+    #start_btn, #stop_btn { width: 140px; }
+    #reset_btn, #skip_btn, #random_btn { width: auto; font-size: 16px; padding: 8px 14px; }
+    .mode-tab { font-size: 13px; padding: 6px 8px; }
+    .hint { display: none; }
 }

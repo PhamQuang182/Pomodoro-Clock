@@ -1,35 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css?family=Orbitron:wght@700&display=swap" rel="stylesheet">
     <meta charset="UTF-8" />
-    <title>Timer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pomodoro Clock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <button id="bg_btn" class="bg-btn">Change Wallpaper</button>
+    <button id="settings_btn" class="settings-btn" aria-haspopup="dialog">⚙ Settings</button>
+
     <div class="container">
-        <div id="timer">25:00</div>
-        <div class="button-group">
-            <button id="start_btn">Start</button>
-            <button id="stop_btn">Stop</button>
+        <div class="panel">
+            <div class="mode-tabs" role="tablist">
+                <button class="mode-tab active" data-mode="work" role="tab">Pomodoro</button>
+                <button class="mode-tab" data-mode="short" role="tab">Short Break</button>
+                <button class="mode-tab" data-mode="long" role="tab">Long Break</button>
+            </div>
+
+            <div id="timer" aria-live="polite">25:00</div>
+
+            <div class="progress" aria-hidden="true">
+                <div id="progress_bar" class="progress-bar"></div>
+            </div>
+
+            <div id="status" class="status">#1 — Time to focus!</div>
+
+            <div class="button-group">
+                <button id="start_btn">Start</button>
+                <button id="stop_btn">Stop</button>
+            </div>
+            <div class="button-group">
+                <button id="reset_btn">Reset</button>
+                <button id="skip_btn">Skip ⏭</button>
+                <button id="random_btn">Randomizer</button>
+            </div>
+
+            <div class="stats">
+                Completed today: <strong id="completed_count">0</strong> 🍅
+                <button id="clear_stats" class="link-btn" title="Reset counter">reset</button>
+            </div>
+            <div class="hint">Shortcuts: <kbd>Space</kbd> start/stop · <kbd>R</kbd> reset · <kbd>S</kbd> skip</div>
         </div>
-        <div class="button-group">
-            <button id="reset_btn">Reset</button>
-            <button id="random_btn">Randomizer</button>
+
+        <div class="spotify-player">
+            <div class="spotify-input-group">
+                <input type="text" id="spotify_url" placeholder="Paste Spotify URL here">
+                <button id="load_spotify">Load</button>
+            </div>
+            <iframe id="spotify_iframe"
+                title="Spotify player"
+                src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
         </div>
-    <div class="spotify-player" style="margin-top: 20px;">
-    <div class="spotify-input-group" style="margin-top: 10px;">
-        <input type="text" id="spotify_url" placeholder="Paste Spotify URL here">
-        <button id="load_spotify">Load</button>
     </div>
-    <iframe id="spotify_iframe"
-        src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator"
-        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
+
+    <div id="settings_modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings_title">
+        <form id="settings_form" class="modal-content">
+            <h2 id="settings_title">Settings</h2>
+            <label>Pomodoro (minutes)
+                <input type="number" id="set_work" min="1" max="180" required>
+            </label>
+            <label>Short break (minutes)
+                <input type="number" id="set_short" min="1" max="60" required>
+            </label>
+            <label>Long break (minutes)
+                <input type="number" id="set_long" min="1" max="120" required>
+            </label>
+            <label>Long break every (pomodoros)
+                <input type="number" id="set_interval" min="1" max="12" required>
+            </label>
+            <label class="checkbox">
+                <input type="checkbox" id="set_autostart"> Auto-start next session
+            </label>
+            <label class="checkbox">
+                <input type="checkbox" id="set_sound"> Play sound when a session ends
+            </label>
+            <label class="checkbox">
+                <input type="checkbox" id="set_notify"> Desktop notifications
+            </label>
+            <div class="modal-actions">
+                <button type="button" id="settings_cancel">Cancel</button>
+                <button type="submit" id="settings_save">Save</button>
+            </div>
+        </form>
     </div>
-    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
