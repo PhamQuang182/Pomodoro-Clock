@@ -38,16 +38,22 @@ def search():
     query = request.args.get('q')
     if not query:
         return jsonify({"error": "Missing query"}), 400
-    token = get_token()
-    url = "https://api.spotify.com/v1/search"
-    headers = get_auth_header(token)
-    params = {
-        "q": query,
-        "type": "track",
-        "limit": 10
-    }
-    result = get(url, headers=headers, params=params)
-    return result.content, result.status_code, {'Content-Type': 'application/json'}
+    try:
+        token = get_token()
+        url = "https://api.spotify.com/v1/search"
+        headers = get_auth_header(token)
+        params = {
+            "q": query,
+            "type": "track",
+            "limit": 10
+        }
+        result = get(url, headers=headers, params=params)
+        print("Spotify API status:", result.status_code)
+        print("Spotify API response:", result.text)
+        return jsonify(result.json()), result.status_code
+    except Exception as e:
+        print("Error:", e)
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
     app.run(debug=True)
