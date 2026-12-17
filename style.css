@@ -33,6 +33,18 @@ body {
 }
 .bg.active { opacity: 1; }
 
+/* Focus dim: darkens the wallpaper while a focus session is running */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+}
+body.running[data-mode="focus"]::after { opacity: .35; }
+
 /* Darker, even veil so the UI floats without needing a card */
 body::before {
     content: "";
